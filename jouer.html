@@ -76,6 +76,10 @@ h1,h2{font-family:var(--serif);font-weight:600;line-height:1.2;color:var(--vert)
 .pas{margin:0 0 18px;color:var(--doux);font-size:1rem}
 .pile{display:grid;gap:12px;margin-top:18px}
 .sortie{margin:0;color:var(--doux)}
+footer{margin-top:48px;border-top:1px solid var(--trait);padding-top:24px;color:var(--doux);font-size:1rem}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:10px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px}
+footer p{margin:0}
 
 @media (max-width:900px){
   .jeu{grid-template-columns:1fr;gap:18px}
@@ -157,6 +161,11 @@ h1,h2{font-family:var(--serif);font-weight:600;line-height:1.2;color:var(--vert)
     </div>
   </div>
 </main>
+
+<footer>
+  <nav aria-label="Liens"><a href="index.html#aide">Aide</a><a href="confidentialite.html">Confidentialité</a><a href="mailto:wordsahoy@icloud.com">Contact</a><a href="index.html">Découvrir le jeu</a></nav>
+  <p>Cette page n'enregistre rien de votre partie. © 2026 Thibaud Piquet</p>
+</footer>
 
 </div>
 <script>
