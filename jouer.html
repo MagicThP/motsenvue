@@ -64,7 +64,7 @@ h1,h2{font-family:var(--serif);font-weight:600;line-height:1.2;color:var(--vert)
 .bouton.large{width:100%}
 .retourjeu{min-height:3.2em;margin:14px 0 0;font-size:1.2rem;font-weight:600}
 .retourjeu small{display:block;margin-top:6px;font-size:1rem;font-weight:400;color:var(--doux)}
-.choix{display:flex;gap:10px;margin-top:10px}
+.choix{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .compte{margin:18px 0 8px;font-weight:600;color:var(--vert)}
 .mots{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 20px;min-height:44px}
 .mots li{padding:8px 14px;border-radius:999px;background:var(--vert-clair);font-weight:500}
@@ -82,7 +82,7 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
 footer p{margin:0}
 
 @media (max-width:900px){
-  .jeu{grid-template-columns:1fr;gap:18px}
+  .jeu{grid-template-columns:minmax(0,1fr);gap:18px}
   .bouton.agrandir{display:inline-flex}
   .barre .retour{display:none}
 }
