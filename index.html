@@ -44,9 +44,6 @@ section{padding:56px 0;border-top:1px solid var(--trait)}
 .bouton{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 28px;border-radius:16px;background:var(--vert);color:var(--fond);font-weight:600;font-size:1.15rem;text-decoration:none}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .bouton.secondaire{background:transparent;color:var(--vert);border:2px solid var(--vert)}
-.etapes{counter-reset:e;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
-.etapes li{counter-increment:e;position:relative;padding:14px 18px 14px 64px;background:var(--carte);border:1px solid var(--trait);border-radius:16px}
-.etapes li::before{content:counter(e);position:absolute;left:16px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--cuivre);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 .sortie{margin:.8rem 0 0;color:var(--doux);font-size:1rem}
 .badges{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:1.6rem 0 0}
 .badges li{padding:8px 16px;border-radius:999px;background:var(--vert-clair);color:var(--texte);font-size:1rem;font-weight:500}
@@ -96,7 +93,7 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
     <div class="marque"><img src="img/icone.png" alt="" width="76" height="76"><span>Mots en vue</span></div>
     <h1>Observez, nommez, <em>découvrez</em>.</h1>
     <p class="accroche">Une scène illustrée, une lettre&nbsp;: trouvez tous les mots qui commencent par cette lettre et que vous voyez dans l'image. À votre rythme, sans chrono.</p>
-    <div class="actions"><a class="bouton" href="#beta">Tester avant la sortie</a><a class="bouton secondaire" href="#comment">Voir comment on joue</a></div>
+    <div class="actions"><a class="bouton" href="jouer.html">Essayer une manche</a><a class="bouton secondaire" href="#comment">Voir comment on joue</a></div>
     <p class="sortie">Sortie prévue en décembre 2026 sur l'App Store, pour iPad et iPhone.</p>
     <ul class="badges" aria-label="En bref">
       <li>Gratuit</li><li>Sans publicité</li><li>Sans compte</li><li>Hors ligne</li>
@@ -166,18 +163,12 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
   </div>
 </section>
 
-<section id="beta">
+<section id="essayer">
   <div class="duo">
     <div>
-      <h2>Tester avant la sortie</h2>
-      <p class="chapeau">Jusqu'au 1er décembre, quelques dizaines de joueurs peuvent essayer Mots en vue avant tout le monde, gratuitement, sur iPad ou iPhone (iOS 17 ou plus récent). C'est une version de test&nbsp;: elle peut encore changer.</p>
-      <ol class="etapes">
-        <li>Installez l'app <strong>TestFlight</strong> d'Apple depuis l'App Store.</li>
-        <li>Sur votre iPad ou votre iPhone, ouvrez le lien ci-dessous, puis touchez «&nbsp;Accepter&nbsp;» et «&nbsp;Installer&nbsp;».</li>
-        <li>Jouez à votre rythme. Un mot visible a été refusé&nbsp;? Dites-le-nous depuis le jeu (Réglages › Donner mon avis)&nbsp;: la scène, la lettre, le mot écrit et où se trouve l'objet.</li>
-      </ol>
-      <a class="bouton" href="https://testflight.apple.com/join/7P9NFesH">Rejoindre la version de test</a>
-      <p class="sortie">Places limitées. Si le lien indique que la version de test est complète, merci de votre intérêt&nbsp;: rendez-vous à la sortie, en décembre.</p>
+      <h2>Essayez une manche ici même</h2>
+      <p class="chapeau">La boulangerie, la lettre F&nbsp;: une manche complète à jouer dans votre navigateur, sur ordinateur, tablette ou téléphone. Rien à installer, aucun compte.</p>
+      <a class="bouton" href="jouer.html">Essayer une manche</a>
     </div>
     <img class="ecran-ipad" src="img/ipad-1-manche.jpg" width="1050" height="1400" alt="Une manche sur iPad : la cuisine, la lettre C, et les mots trouvés au-dessus du clavier." loading="lazy">
   </div>

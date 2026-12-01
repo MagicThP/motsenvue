@@ -1,0 +1,159 @@
+{
+ "title": "La boulangerie",
+ "description": "Une boulangerie-pâtisserie de village : un four à pain en briques, une vitrine de gâteaux, des pains sur les étagères, une tasse de café et une caisse ancienne sur le comptoir.",
+ "image": "boulangerie.jpg",
+ "letter": "F",
+ "words": [
+  {
+   "word": "feuille",
+   "variants": [
+    "feuilles"
+   ],
+   "position": [
+    0.69,
+    0.04
+   ],
+   "bonus": true
+  },
+  {
+   "word": "four",
+   "variants": [
+    "fours",
+    "four à pain"
+   ],
+   "position": [
+    0.17,
+    0.22
+   ]
+  },
+  {
+   "word": "farine",
+   "position": [
+    0.17,
+    0.38
+   ]
+  },
+  {
+   "word": "fouet",
+   "variants": [
+    "fouets"
+   ],
+   "position": [
+    0.29,
+    0.4
+   ]
+  },
+  {
+   "word": "flan",
+   "variants": [
+    "flans",
+    "flan pâtissier"
+   ],
+   "position": [
+    0.45,
+    0.55
+   ]
+  },
+  {
+   "word": "fougasse",
+   "variants": [
+    "fougasses"
+   ],
+   "position": [
+    0.69,
+    0.25
+   ],
+   "definition": "Pain plat percé de fentes, souvent en forme de feuille."
+  },
+  {
+   "word": "fraise",
+   "variants": [
+    "fraises"
+   ],
+   "position": [
+    0.31,
+    0.8
+   ]
+  },
+  {
+   "word": "ficelle",
+   "variants": [
+    "ficelles"
+   ],
+   "position": [
+    0.82,
+    0.25
+   ],
+   "definition": "Baguette très fine et croustillante.",
+   "fautes": [
+    "fiscelle"
+   ]
+  },
+  {
+   "word": "fraisier",
+   "variants": [
+    "fraisiers"
+   ],
+   "position": [
+    0.62,
+    0.55
+   ],
+   "definition": "Gâteau garni de fraises entières et de crème."
+  },
+  {
+   "word": "fleur",
+   "variants": [
+    "fleurs"
+   ],
+   "position": [
+    0.48,
+    0.23
+   ],
+   "bonus": true
+  },
+  {
+   "word": "fenêtre",
+   "variants": [
+    "fenêtres"
+   ],
+   "position": [
+    0.5,
+    0.15
+   ],
+   "bonus": true
+  },
+  {
+   "word": "feuilleté",
+   "variants": [
+    "feuilletés"
+   ],
+   "position": [
+    0.11,
+    0.67
+   ],
+   "bonus": true
+  },
+  {
+   "word": "framboise",
+   "variants": [
+    "framboises"
+   ],
+   "position": [
+    0.32,
+    0.55
+   ],
+   "bonus": true
+  },
+  {
+   "word": "fruit",
+   "variants": [
+    "fruits"
+   ],
+   "position": [
+    0.17,
+    0.55
+   ],
+   "bonus": true
+  }
+ ]
+}

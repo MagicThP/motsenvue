@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essayer une manche — Mots en vue</title>
+<meta name="description" content="Jouez une manche de Mots en vue dans votre navigateur : la boulangerie, une lettre, et tous les mots que vous voyez dans l'image. Rien à installer.">
+<meta property="og:title" content="Essayez une manche de Mots en vue">
+<meta property="og:description" content="La boulangerie, une lettre : combien de mots voyez-vous dans l'image ? À jouer tout de suite, sans rien installer.">
+<meta property="og:image" content="https://magicthp.github.io/motsenvue/jeu/boulangerie.jpg">
+<meta property="og:type" content="website">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" href="img/apple-touch-icon.png">
+<style>
+:root{
+  --fond:#F7F4EC; --carte:#FFFDF8; --texte:#253A33; --doux:#4B5D55; --vert:#245B4B; --vert-clair:#DCE9E2;
+  --cuivre:#A35B2A; --trait:#E2DCCD; --ombre:0 10px 30px rgba(36,58,51,.12);
+  --serif:"New York","Iowan Old Style",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --fond:#151D1B; --carte:#1D2826; --texte:#F4F1E8; --doux:#C9D4CD; --vert:#B4DBC2; --vert-clair:#24423A;
+  --cuivre:#E4A273; --trait:#2E3B38; --ombre:0 10px 30px rgba(0,0,0,.35);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:1.1875rem;line-height:1.5;color:var(--texte);background:var(--fond)}
+a{color:var(--vert)}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.2;color:var(--vert);margin:0}
+[hidden]{display:none !important}
+.page{max-width:1280px;margin:0 auto;padding:0 20px 48px}
+
+.barre{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.marque{display:inline-flex;align-items:center;gap:12px;min-height:60px;text-decoration:none;font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--vert)}
+.marque img{width:48px;height:48px;border-radius:12px}
+.barre .retour{display:inline-flex;align-items:center;min-height:60px}
+
+.titre{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:8px 0 20px}
+.titre h1{font-size:clamp(1.8rem,4.5vw,2.6rem)}
+.lettre{display:inline-flex;align-items:center;gap:12px;font-size:1.15rem;color:var(--doux)}
+.lettre b{display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:16px;background:var(--cuivre);color:#fff;font-family:var(--serif);font-size:2.2rem;font-weight:600}
+@media (prefers-color-scheme:dark){.lettre b{color:#151D1B}}
+
+.jeu{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:28px;align-items:start}
+.cadre{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--trait);box-shadow:var(--ombre);background:var(--carte)}
+.cadre.agrandi{overflow:auto;-webkit-overflow-scrolling:touch}
+.toile{position:relative;width:100%}
+.cadre.agrandi .toile{width:220%}
+.toile img{display:block;width:100%;height:auto}
+.cercle{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:5px solid #C7652A;box-shadow:0 0 0 3px #fff,inset 0 0 0 3px #fff;pointer-events:none}
+.bouton.agrandir{display:none;margin-top:10px}
+.zone{position:absolute;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 9999px rgba(15,25,22,.55);pointer-events:none}
+.indice{margin-top:14px;padding:16px;border-radius:16px;background:var(--vert-clair)}
+.indice p{margin:0 0 12px;font-weight:600}
+.indice .choix{margin-top:0;flex-wrap:wrap}
+.actions-jeu{display:grid;gap:12px}
+
+.panneau{background:var(--carte);border:1px solid var(--trait);border-radius:22px;padding:22px}
+.consigne{margin:0 0 16px;color:var(--doux)}
+.saisie{display:flex;gap:10px}
+.saisie input{flex:1;min-width:0;min-height:60px;padding:0 16px;border-radius:14px;border:2px solid var(--vert);background:var(--fond);color:var(--texte);font:inherit;font-size:1.3rem}
+.saisie input:focus-visible,.bouton:focus-visible,a:focus-visible{outline:3px solid var(--cuivre);outline-offset:3px}
+.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 24px;border-radius:16px;border:2px solid var(--vert);background:var(--vert);color:var(--fond);font:inherit;font-weight:600;font-size:1.15rem;text-decoration:none;cursor:pointer}
+.bouton.secondaire{background:transparent;color:var(--vert)}
+.bouton.large{width:100%}
+.retourjeu{min-height:3.2em;margin:14px 0 0;font-size:1.2rem;font-weight:600}
+.retourjeu small{display:block;margin-top:6px;font-size:1rem;font-weight:400;color:var(--doux)}
+.choix{display:flex;gap:10px;margin-top:10px}
+.compte{margin:18px 0 8px;font-weight:600;color:var(--vert)}
+.mots{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 20px;min-height:44px}
+.mots li{padding:8px 14px;border-radius:999px;background:var(--vert-clair);font-weight:500}
+.mots li.bonus{background:transparent;border:2px dashed var(--cuivre)}
+.mots li.bonus span{color:var(--doux);font-weight:400;font-size:.95rem}
+
+.grand{font-family:var(--serif);font-size:clamp(1.9rem,4vw,2.6rem);font-weight:600;color:var(--vert);margin:0 0 6px;line-height:1.15}
+.definition{margin:0 0 6px;color:var(--doux)}
+.pas{margin:0 0 18px;color:var(--doux);font-size:1rem}
+.pile{display:grid;gap:12px;margin-top:18px}
+.sortie{margin:0;color:var(--doux)}
+
+@media (max-width:900px){
+  .jeu{grid-template-columns:1fr;gap:18px}
+  .bouton.agrandir{display:inline-flex}
+  .barre .retour{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .cercle{animation:apparait .35s ease-out}
+  @keyframes apparait{from{opacity:0;transform:translate(-50%,-50%) scale(1.5)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="barre">
+  <a class="marque" href="index.html"><img src="img/icone.png" alt="" width="48" height="48"><span>Mots en vue</span></a>
+  <a class="retour" href="index.html">Découvrir le jeu</a>
+</header>
+
+<main>
+  <div class="titre">
+    <h1 id="titre">Une manche à essayer</h1>
+    <p class="lettre" id="lettre" hidden><span>Lettre</span> <b id="lettre-valeur"></b></p>
+  </div>
+
+  <noscript><p>Cette manche a besoin de JavaScript pour fonctionner. Vous pouvez aussi <a href="index.html">voir comment on joue</a>.</p></noscript>
+  <p id="erreur" hidden>La manche n'a pas pu se charger. Rechargez la page, ou <a href="index.html">revenez à la présentation</a>.</p>
+
+  <div class="jeu" id="jeu" hidden>
+    <div>
+      <div class="cadre" id="cadre">
+        <div class="toile" id="toile"><img id="image" alt="" width="1448" height="1086"></div>
+      </div>
+      <button class="bouton secondaire agrandir" id="agrandir" type="button" aria-pressed="false">Agrandir l'image</button>
+    </div>
+
+    <div class="panneau">
+      <!-- Pendant la manche -->
+      <div id="etat-jeu">
+        <p class="consigne" id="consigne"></p>
+        <form class="saisie" id="formulaire" autocomplete="off">
+          <input id="champ" type="text" aria-label="Votre mot" placeholder="Tapez un mot…" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done">
+          <button class="bouton" type="submit">Valider</button>
+        </form>
+        <div class="retourjeu" id="retour" role="status" aria-live="polite"></div>
+        <p class="compte" id="compte"></p>
+        <ul class="mots" id="mots" aria-label="Mots trouvés"></ul>
+        <div class="actions-jeu">
+          <button class="bouton secondaire large" id="indice-bouton" type="button">Un indice</button>
+          <div class="indice" id="indice" hidden aria-live="polite">
+            <p id="indice-texte"></p>
+            <div class="choix">
+              <button class="bouton" id="indice-encore" type="button">Encore un indice</button>
+              <button class="bouton secondaire" id="indice-fermer" type="button">Fermer</button>
+            </div>
+          </div>
+          <button class="bouton secondaire large" id="fini" type="button">J'ai fini</button>
+        </div>
+      </div>
+
+      <!-- Fin de manche : score, puis mots manqués un par un -->
+      <div id="etat-fin" hidden aria-live="polite">
+        <p class="grand" id="fin-titre"></p>
+        <p class="definition" id="fin-texte"></p>
+        <p class="pas" id="fin-pas"></p>
+        <div class="pile">
+          <button class="bouton large" id="suivant" type="button"></button>
+          <div id="conclusion" hidden>
+            <div class="pile">
+              <a class="bouton large" id="appstore" hidden>Télécharger sur l'App Store</a>
+              <p class="sortie" id="bientot">Sortie prévue en décembre 2026 sur l'App Store, pour iPad et iPhone. Gratuit, sans publicité, sans compte.</p>
+              <a class="bouton secondaire large" href="index.html">Découvrir le jeu</a>
+              <button class="bouton secondaire large" id="rejouer" type="button">Rejouer cette manche</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+</div>
+<script>
+"use strict";
+// Lien de la fiche App Store : à renseigner le jour de la sortie. Vide, la page annonce la sortie.
+const APP_STORE_URL = "";
+
+// --- Mêmes règles que le jeu (WordNormalizer.swift et AnswerChecker.swift) ---
+const LIAISONS = new Set(["de","du","des","d","a","au","aux","la","le","les","l","en","un","une"]);
+
+function normaliser(texte) {
+  const brut = texte.toLocaleLowerCase("fr")
+    .replace(/œ/g, "oe").replace(/æ/g, "ae")
+    .normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const mots = brut.split(/[\s\-‐-—'’‘ʼ`´]+/).filter(Boolean);
+  const gardes = mots.length > 1 ? mots.filter(m => !LIAISONS.has(m)) : mots;
+  return (gardes.length ? gardes : mots).join("");
+}
+
+function aUneFaute(a, b) {
+  if (a === b) return false;
+  if (a.length === b.length) {
+    const diffs = [];
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) diffs.push(i);
+    if (diffs.length === 1) return true;
+    return diffs.length === 2 && diffs[1] === diffs[0] + 1 && a[diffs[0]] === b[diffs[1]] && a[diffs[1]] === b[diffs[0]];
+  }
+  const [court, long] = a.length < b.length ? [a, b] : [b, a];
+  if (long.length !== court.length + 1) return false;
+  let i = 0;
+  while (i < court.length && court[i] === long[i]) i++;
+  return court.slice(i) === long.slice(i + 1);
+}
+
+function fauteSure(a, b) {
+  if (Math.abs(a.length - b.length) !== 1) return false;
+  const [court, long] = a.length < b.length ? [a, b] : [b, a];
+  if ("sxtedpz".includes(long[long.length - 1]) && long.slice(0, -1) === court) return true;
+  for (let i = 1; i < long.length; i++) {
+    if (long[i] === long[i - 1] && long.slice(0, i) + long.slice(i + 1) === court) return true;
+  }
+  return false;
+}
+
+function creerVerificateur(entrees, lettre) {
+  const initiale = normaliser(lettre)[0];
+  const index = new Map();
+  for (const entree of entrees) {
+    for (const forme of [entree.word, ...(entree.variants || []), ...(entree.fautes || [])]) {
+      const cle = normaliser(forme);
+      if (cle && !index.has(cle)) index.set(cle, entree);
+    }
+  }
+  function proche(saisie) {
+    if (saisie.length < 3) return null;
+    let trouve = null;
+    for (const [cle, entree] of index) {
+      if (Math.abs(cle.length - saisie.length) > 1 || !aUneFaute(saisie, cle)) continue;
+      const sure = fauteSure(saisie, cle);
+      if (!sure && Math.min(saisie.length, cle.length) < 5) continue;
+      if (trouve) {
+        if (trouve.entree !== entree) return null;
+        trouve.sure = trouve.sure || sure;
+      } else {
+        trouve = { entree, sure };
+      }
+    }
+    return trouve;
+  }
+  return function verifier(saisie, trouves) {
+    const n = normaliser(saisie);
+    if (!n) return null;
+    if (n[0] !== initiale) return { type: "lettre" };
+    const exact = index.get(n);
+    if (exact) return { type: trouves.has(exact) ? "deja" : "accepte", entree: exact, corrige: false };
+    const p = proche(n);
+    if (!p) return { type: "absent" };
+    if (p.sure) return { type: trouves.has(p.entree) ? "deja" : "accepte", entree: p.entree, corrige: true };
+    return trouves.has(p.entree) ? { type: "absent" } : { type: "suggestion", entree: p.entree };
+  };
+}
+
+// --- La page ---
+const $ = id => document.getElementById(id);
+const pluriel = (n, un, plusieurs) => (n === 1 ? un : plusieurs);
+
+function demarrer(manche) {
+  const cibles = manche.words.filter(m => !m.bonus);
+  const verifier = creerVerificateur(manche.words, manche.letter);
+  let trouves = new Set();
+  let bonusExplique = false;
+  let manques = [];
+  let etape = -1;
+  let montres = new Set();   // mots donnés par le troisième cran de l'indice : ni trouvés, ni à redécouvrir
+  let indice = null;         // { mot, cran } : 1 zone éclairée, 2 début du mot, 3 mot montré
+
+  $("titre").textContent = manche.title;
+  $("lettre-valeur").textContent = manche.letter;
+  $("lettre").hidden = false;
+  $("image").src = "jeu/" + manche.image;
+  $("image").alt = manche.description;
+  $("consigne").textContent = "Écrivez les mots qui commencent par " + manche.letter + " et que vous voyez dans l'image. Pas de chrono, pas de pénalité.";
+  $("jeu").hidden = false;
+
+  function dire(texte, complement) {
+    const zone = $("retour");
+    zone.textContent = texte;
+    if (complement) {
+      const petit = document.createElement("small");
+      petit.textContent = complement;
+      zone.appendChild(petit);
+    }
+  }
+
+  function afficherMots() {
+    const nb = cibles.filter(m => trouves.has(m)).length;
+    const nbBonus = trouves.size - nb;
+    let texte = nb + " " + pluriel(nb, "mot trouvé", "mots trouvés") + " sur " + cibles.length;
+    if (nbBonus) texte += ", et " + nbBonus + " " + pluriel(nbBonus, "mot bonus", "mots bonus");
+    $("compte").textContent = texte;
+    const liste = $("mots");
+    liste.textContent = "";
+    for (const mot of trouves) {
+      const li = document.createElement("li");
+      li.textContent = mot.word;
+      if (mot.bonus) {
+        li.className = "bonus";
+        const etiquette = document.createElement("span");
+        etiquette.textContent = " · bonus";
+        li.appendChild(etiquette);
+      }
+      liste.appendChild(li);
+    }
+    for (const mot of montres) {
+      const li = document.createElement("li");
+      li.className = "bonus";
+      li.textContent = mot.word;
+      const etiquette = document.createElement("span");
+      etiquette.textContent = " · montré";
+      li.appendChild(etiquette);
+      liste.appendChild(li);
+    }
+    majBoutonIndice();
+    $("fini").textContent = nb === cibles.length ? "J'ai fini" : "J'ai fini · Découvrir les autres mots";
+  }
+
+  function accepter(entree, corrige) {
+    trouves.add(entree);
+    montres.delete(entree);
+    if (indice && indice.mot === entree) fermerIndice();
+    if (entree.bonus) {
+      const phrase = corrige ? "Bien vu ! Mot bonus, on écrit « " + entree.word + " »" : "Bien vu ! « " + entree.word + " » est un mot bonus.";
+      dire(phrase, bonusExplique ? "" : "Les mots bonus sont des détails de l'image, à découvrir en plus des mots à trouver. Ils ne comptent pas dans le total.");
+      bonusExplique = true;
+    } else {
+      dire(corrige ? "Bien vu ! On écrit « " + entree.word + " »" : "Bien vu ! " + entree.word);
+    }
+    afficherMots();
+    if (cibles.every(m => trouves.has(m))) dire("Bravo, vous avez trouvé tous les mots !", "Touchez « J'ai fini » quand vous voulez.");
+  }
+
+  function proposer(entree, saisie) {
+    dire("« " + saisie + " » : vouliez-vous écrire « " + entree.word + " » ?");
+    const choix = document.createElement("div");
+    choix.className = "choix";
+    const oui = document.createElement("button");
+    oui.type = "button"; oui.className = "bouton"; oui.textContent = "Oui";
+    oui.addEventListener("click", () => { accepter(entree, true); $("champ").focus(); });
+    const non = document.createElement("button");
+    non.type = "button"; non.className = "bouton secondaire"; non.textContent = "Non";
+    non.addEventListener("click", () => { dire("« " + saisie + " » : pas dans la liste de cette image"); $("champ").focus(); });
+    choix.append(oui, non);
+    $("retour").appendChild(choix);
+  }
+
+  // --- Indice : mêmes trois crans que le jeu (HintState) ---
+  function retirerZone() {
+    const ancienne = $("toile").querySelector(".zone");
+    if (ancienne) ancienne.remove();
+  }
+
+  function fermerIndice() {
+    indice = null;
+    retirerZone();
+    $("indice").hidden = true;
+    majBoutonIndice();
+  }
+
+  function majBoutonIndice() {
+    const reste = cibles.some(m => !trouves.has(m) && !montres.has(m));
+    $("indice-bouton").hidden = !reste || indice !== null;
+  }
+
+  function amorce(mot) {
+    const n = Math.max(2, Math.ceil(mot.length / 3));
+    return mot.slice(0, n).replace(/[ \-'’]+$/, "");
+  }
+
+  function montrerIndice() {
+    const mot = indice.mot;
+    retirerZone();
+    let texte;
+    if (indice.cran === 1) {
+      if (mot.position) {
+        // À peine décalée de l'objet, pour qu'on cherche autour sans que le cercle le désigne.
+        const graine = Array.from(mot.word).reduce((s, c) => s + c.codePointAt(0), 0);
+        const decalage = (graine % 7 - 3) * 0.01;
+        const zone = document.createElement("div");
+        zone.className = "zone";
+        zone.style.left = (mot.position[0] + decalage) * 100 + "%";
+        zone.style.top = (mot.position[1] - decalage) * 100 + "%";
+        $("toile").appendChild(zone);
+        zone.scrollIntoView({ block: "nearest", inline: "center", behavior: defilement() });
+        texte = "Regardez par ici : un mot en " + manche.letter + " se cache dans la zone éclairée.";
+      } else {
+        texte = "Un mot en " + manche.letter + " se cache encore dans l'image.";
+      }
+    } else if (indice.cran === 2) {
+      const lettres = Array.from(mot.word).filter(c => /\p{L}/u.test(c)).length;
+      texte = "Il commence par « " + amorce(mot.word) + "… » (" + lettres + " lettres).";
+    } else {
+      montres.add(mot);
+      texte = "C'était « " + mot.word + " ».";
+      afficherMots();
+    }
+    $("indice-texte").textContent = texte;
+    $("indice-encore").hidden = indice.cran >= 3;
+    $("indice").hidden = false;
+    majBoutonIndice();
+  }
+
+  $("indice-bouton").onclick = () => {
+    const restants = cibles.filter(m => !trouves.has(m) && !montres.has(m));
+    if (!restants.length) return;
+    indice = { mot: restants[Math.floor(Math.random() * restants.length)], cran: 1 };
+    montrerIndice();
+  };
+  $("indice-encore").onclick = () => { indice.cran += 1; montrerIndice(); };
+  $("indice-fermer").onclick = () => { fermerIndice(); $("champ").focus(); };
+
+  $("formulaire").onsubmit = evenement => {
+    evenement.preventDefault();
+    const champ = $("champ");
+    const saisie = champ.value.trim();
+    const resultat = verifier(saisie, trouves);
+    if (!resultat) return;
+    champ.value = "";
+    if (resultat.type === "accepte") accepter(resultat.entree, resultat.corrige);
+    else if (resultat.type === "deja") dire("Déjà trouvé : " + resultat.entree.word);
+    else if (resultat.type === "lettre") dire("« " + saisie + " » ne commence pas par " + manche.letter + ".");
+    else if (resultat.type === "suggestion") proposer(resultat.entree, saisie);
+    else dire("« " + saisie + " » : pas dans la liste de cette image");
+  };
+
+  // Agrandissement de l'image (petits écrans)
+  $("agrandir").onclick = () => {
+    const actif = $("cadre").classList.toggle("agrandi");
+    $("agrandir").setAttribute("aria-pressed", String(actif));
+    $("agrandir").textContent = actif ? "Réduire l'image" : "Agrandir l'image";
+  };
+
+  function defilement() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  }
+
+  function retirerCercle() {
+    const ancien = $("toile").querySelector(".cercle");
+    if (ancien) ancien.remove();
+  }
+
+  function entourer(mot) {
+    retirerCercle();
+    if (!mot.position) return;
+    const cercle = document.createElement("div");
+    cercle.className = "cercle";
+    cercle.style.left = mot.position[0] * 100 + "%";
+    cercle.style.top = mot.position[1] * 100 + "%";
+    $("toile").appendChild(cercle);
+    cercle.scrollIntoView({ block: "nearest", inline: "center", behavior: defilement() });
+  }
+
+  function conclure() {
+    retirerCercle();
+    $("fin-titre").textContent = cibles.every(m => trouves.has(m)) ? "Tous les mots trouvés, bravo !" : "Vous avez tout vu.";
+    $("fin-texte").textContent = "Le jeu complet propose 20 scènes gratuites, un Carnet pour garder vos mots et un indice quand vous le souhaitez.";
+    $("fin-pas").textContent = "";
+    $("suivant").hidden = true;
+    $("conclusion").hidden = false;
+  }
+
+  function montrerEtape() {
+    const mot = manques[etape];
+    $("fin-titre").textContent = mot.word;
+    $("fin-texte").textContent = mot.definition || "";
+    $("fin-pas").textContent = "Mot " + (etape + 1) + " sur " + manques.length;
+    $("suivant").textContent = etape + 1 < manques.length ? "Mot suivant" : "Terminer";
+    entourer(mot);
+  }
+
+  $("fini").onclick = () => {
+    fermerIndice();
+    manques = cibles.filter(m => !trouves.has(m) && !montres.has(m));
+    etape = -1;
+    const nb = cibles.length - manques.length;
+    const nbBonus = trouves.size - nb;
+    $("etat-jeu").hidden = true;
+    $("etat-fin").hidden = false;
+    $("conclusion").hidden = true;
+    $("suivant").hidden = false;
+    if (!manques.length) { conclure(); return; }
+    $("fin-titre").textContent = nb + " " + pluriel(nb, "mot trouvé", "mots trouvés") + " sur " + cibles.length;
+    $("fin-texte").textContent = nbBonus ? "+ " + nbBonus + " " + pluriel(nbBonus, "mot bonus trouvé", "mots bonus trouvés") : "";
+    $("fin-pas").textContent = "Voici ceux que vous n'aviez pas vus, entourés un par un sur l'image.";
+    $("suivant").textContent = manques.length === 1 ? "Découvrir le dernier mot" : "Découvrir les " + manques.length + " autres mots";
+    $("suivant").focus();
+  };
+
+  $("suivant").onclick = () => {
+    etape += 1;
+    if (etape < manques.length) montrerEtape(); else conclure();
+  };
+
+  $("rejouer").onclick = () => {
+    trouves = new Set();
+    montres = new Set();
+    indice = null;
+    bonusExplique = false;
+    retirerCercle();
+    $("etat-fin").hidden = true;
+    $("etat-jeu").hidden = false;
+    dire("");
+    afficherMots();
+    $("champ").focus();
+  };
+
+  if (APP_STORE_URL) {
+    $("appstore").href = APP_STORE_URL;
+    $("appstore").hidden = false;
+    $("bientot").hidden = true;
+  }
+
+  afficherMots();
+}
+
+fetch("jeu/manche.json")
+  .then(reponse => { if (!reponse.ok) throw new Error(reponse.status); return reponse.json(); })
+  .then(demarrer)
+  .catch(() => { $("erreur").hidden = false; });
+</script>
+</body>
+</html>
