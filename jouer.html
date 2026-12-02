@@ -59,6 +59,9 @@ h1,h2{font-family:var(--serif);font-weight:600;line-height:1.2;color:var(--vert)
 .saisie{display:flex;gap:10px}
 .saisie input{flex:1;min-width:0;min-height:60px;padding:0 16px;border-radius:14px;border:2px solid var(--vert);background:var(--fond);color:var(--texte);font:inherit;font-size:1.3rem}
 .saisie input:focus-visible,.bouton:focus-visible,a:focus-visible{outline:3px solid var(--cuivre);outline-offset:3px}
+.badge-store{display:inline-flex;align-items:center;justify-content:center;line-height:0}
+.badge-store img{height:60px;width:auto}
+.badge-store[hidden]{display:none}
 .bouton{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 24px;border-radius:16px;border:2px solid var(--vert);background:var(--vert);color:var(--fond);font:inherit;font-weight:600;font-size:1.15rem;text-decoration:none;cursor:pointer}
 .bouton.secondaire{background:transparent;color:var(--vert)}
 .bouton.large{width:100%}
@@ -150,7 +153,7 @@ footer p{margin:0}
           <button class="bouton large" id="suivant" type="button"></button>
           <div id="conclusion" hidden>
             <div class="pile">
-              <a class="bouton large" id="appstore" hidden>Télécharger sur l'App Store</a>
+              <a class="badge-store" id="appstore" hidden><img src="img/app-store-fr.svg" alt="Télécharger dans l'App Store" height="60"></a>
               <p class="sortie" id="bientot">Sortie prévue en décembre 2026 sur l'App Store, pour iPad et iPhone. Gratuit, sans publicité, sans compte.</p>
               <a class="bouton secondaire large" href="index.html">Découvrir le jeu</a>
               <button class="bouton secondaire large" id="rejouer" type="button">Rejouer cette manche</button>
