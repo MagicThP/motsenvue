@@ -22,7 +22,7 @@
 :root{
   --fond:#F7F4EC; --carte:#FFFDF8; --texte:#253A33; --doux:#4B5D55; --vert:#245B4B; --vert-clair:#DCE9E2;
   --cuivre:#A35B2A; --trait:#E2DCCD; --ombre:0 10px 30px rgba(36,58,51,.12);
-  --serif:"New York","Iowan Old Style",Georgia,serif;
+  --serif:ui-serif,"New York","Iowan Old Style",Georgia,serif;
 }
 @media (prefers-color-scheme:dark){:root{
   --fond:#151D1B; --carte:#1D2826; --texte:#F4F1E8; --doux:#C9D4CD; --vert:#B4DBC2; --vert-clair:#24423A;
@@ -61,7 +61,7 @@ section{padding:56px 0;border-top:1px solid var(--trait)}
 /* Trois temps */
 .temps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}
 .temps figure{margin:0;background:var(--carte);border:1px solid var(--trait);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:18px}
-.temps .num{display:inline-flex;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;background:var(--cuivre);color:#fff;font-weight:700;margin-bottom:8px}
+.temps .num{display:inline-flex;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;background:var(--cuivre);color:var(--fond);font-weight:700;margin-bottom:8px}
 .temps p{margin:0;color:var(--doux)}
 .ecran-iphone{border-radius:26px;overflow:hidden;border:6px solid #1f2523;max-width:min(260px,100%);margin:auto auto 0}
 .temps figure{min-width:0}
@@ -76,7 +76,8 @@ section{padding:56px 0;border-top:1px solid var(--trait)}
 /* Aide */
 .questions{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin-top:24px}
 .questions div{background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:20px 22px}
-.questions strong{display:block;margin-bottom:4px}
+.questions h3{font-family:inherit;font-size:1.1875rem;color:var(--texte);margin:0 0 4px}
+.evitement{position:absolute;left:-9999px}.evitement:focus{left:16px;top:16px;z-index:9;background:var(--vert);color:var(--fond);padding:12px 18px;border-radius:12px}
 .questions p{margin:0;color:var(--doux)}
 
 /* Presse */
@@ -96,13 +97,14 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
 </style>
 </head>
 <body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
 <div class="page">
 
 <header class="entete">
   <div>
     <div class="marque"><img src="img/icone.png" alt="" width="76" height="76"><span>Mots en vue</span></div>
-    <h1>Observez, nommez, <em>découvrez</em>.</h1>
-    <p class="accroche">Une scène illustrée, une lettre&nbsp;: trouvez tous les mots qui commencent par cette lettre et que vous voyez dans l'image. À votre rythme, sans chrono.</p>
+    <h1>Combien de mots <em>voyez-vous</em> dans l'image&nbsp;?</h1>
+    <p class="accroche">Une scène illustrée, une lettre&nbsp;: trouvez tous les mots qui commencent par cette lettre et que vous voyez dans l'image. Personne ne vous presse.</p>
     <div class="actions"><a class="badge-store" href="https://apps.apple.com/app/id6831155843"><img src="img/app-store-fr.svg" alt="Télécharger dans l'App Store" height="60"></a><a class="bouton secondaire" href="jouer.html">Essayer une manche</a></div>
     <p class="sortie">Gratuit, pour iPad et iPhone. <a href="#comment">Voir comment on joue</a></p>
     <ul class="badges" aria-label="En bref">
@@ -111,10 +113,11 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
   </div>
   <img class="ecran-ipad" src="img/ipad-3-indice.jpg" width="1050" height="1400" alt="Une manche sur iPad : la boulangerie illustrée, la lettre F, trois mots trouvés et un indice qui éclaire une zone de l'image.">
 </header>
+<main id="contenu">
 
 <section id="comment">
-  <h2>Une partie en trois temps</h2>
-  <p class="chapeau">Il n'y a rien à apprendre&nbsp;: la première manche s'explique en une phrase.</p>
+  <h2>Comment se passe une manche</h2>
+  <p class="chapeau">Pas de mode d'emploi&nbsp;: on regarde l'image et on écrit les mots qu'on y voit.</p>
   <div class="temps">
     <figure>
       <div><span class="num">1</span><h3>Regarder</h3><p>Une cuisine, un marché, un grenier… Chaque scène fourmille de détails. Agrandissez l'image pour tout voir.</p></div>
@@ -140,7 +143,7 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
         <li>Aucun chronomètre, aucune pénalité, aucun classement.</li>
         <li>Un indice quand vous le souhaitez, sans limite.</li>
         <li>De courtes définitions pour les mots moins courants.</li>
-        <li>Un mot vous semble oublié&nbsp;? Signalez-le-nous&nbsp;: nous vérifierons s'il peut rejoindre la liste.</li>
+        <li>Un mot vous semble oublié&nbsp;? Écrivez-moi&nbsp;: je regarde s'il peut rejoindre la liste.</li>
       </ul>
     </div>
     <img class="ecran-ipad" src="img/ipad-4-decouverte.jpg" width="1050" height="1400" alt="La découverte sur iPad : un objet entouré d'un cercle cuivré et son nom en grand." loading="lazy">
@@ -154,8 +157,7 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
       <p class="chapeau">La Bibliothèque range les scènes en albums&nbsp;: à la maison, au village, en vacances. Le Carnet garde chaque mot découvert et la scène où vous l'avez vu.</p>
       <ul class="liste">
         <li>20 scènes illustrées et 56 manches pour commencer.</li>
-        <li>La collection s'enrichira progressivement.</li>
-        <li>Vos parties restent sur votre appareil.</li>
+                <li>Vos parties restent sur votre appareil.</li>
       </ul>
     </div>
     <img class="ecran-ipad" src="img/ipad-2-bibliotheque.jpg" width="1050" height="1400" alt="La Bibliothèque sur iPad : les albums de scènes et leurs vignettes illustrées." loading="lazy">
@@ -186,22 +188,22 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
 
 <section id="aide">
   <h2>Aide</h2>
-  <p class="chapeau">Une question, un mot refusé, une idée&nbsp;? Dans le jeu&nbsp;: Réglages › Donner mon avis. Ou par e-mail&nbsp;: <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#119;&#111;&#114;&#100;&#115;&#97;&#104;&#111;&#121;&#64;&#105;&#99;&#108;&#111;&#117;&#100;&#46;&#99;&#111;&#109;">&#119;&#111;&#114;&#100;&#115;&#97;&#104;&#111;&#121;&#64;&#105;&#99;&#108;&#111;&#117;&#100;&#46;&#99;&#111;&#109;</a>. </p>
-  <p>Pour un mot refusé, indiquez-nous la scène, la lettre, le mot que vous avez écrit et où se trouve l'objet dans l'image. Une capture d'écran aide beaucoup.</p>
+  <p class="chapeau">Une question, un mot refusé, une idée&nbsp;? Dans le jeu&nbsp;: Réglages › Donner mon avis. Ou écrivez-moi&nbsp;: <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#119;&#111;&#114;&#100;&#115;&#97;&#104;&#111;&#121;&#64;&#105;&#99;&#108;&#111;&#117;&#100;&#46;&#99;&#111;&#109;">&#119;&#111;&#114;&#100;&#115;&#97;&#104;&#111;&#121;&#64;&#105;&#99;&#108;&#111;&#117;&#100;&#46;&#99;&#111;&#109;</a>. </p>
+  <p>Pour un mot refusé, indiquez-moi la scène, la lettre, le mot que vous avez écrit et où se trouve l'objet dans l'image. Une capture d'écran aide beaucoup.</p>
   <div class="questions">
-    <div><strong>Faut-il une connexion&nbsp;?</strong><p>Non, le jeu fonctionne entièrement hors ligne.</p></div>
-    <div><strong>Faut-il créer un compte&nbsp;?</strong><p>Non. Aucun compte, aucune inscription, aucune publicité.</p></div>
-    <div><strong>Ma partie est-elle gardée si je quitte&nbsp;?</strong><p>Oui&nbsp;: la manche en cours vous attend sur l'accueil («&nbsp;Manche à reprendre&nbsp;»).</p></div>
-    <div><strong>Le texte est trop petit.</strong><p>Le jeu suit la taille de texte de l'appareil&nbsp;: Réglages › Accessibilité › Affichage et taille du texte › Police plus grande.</p></div>
-    <div><strong>Sur quels appareils&nbsp;?</strong><p>iPad et iPhone, avec iPadOS ou iOS 17 ou plus récent.</p></div>
-    <div><strong>Mes données&nbsp;?</strong><p>L'app n'envoie rien d'elle-même. Si vous choisissez de nous écrire, nous recevons votre e-mail et ne nous en servons que pour vous répondre. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p></div>
+    <div><h3>Faut-il une connexion&nbsp;?</h3><p>Non, le jeu fonctionne entièrement hors ligne.</p></div>
+    <div><h3>Faut-il créer un compte&nbsp;?</h3><p>Non. Aucun compte, aucune inscription, aucune publicité.</p></div>
+    <div><h3>Ma partie est-elle gardée si je quitte&nbsp;?</h3><p>Oui&nbsp;: la manche en cours vous attend sur l'accueil («&nbsp;Manche à reprendre&nbsp;»).</p></div>
+    <div><h3>Le texte est trop petit.</h3><p>Le jeu suit la taille de texte de l'appareil&nbsp;: Réglages › Accessibilité › Affichage et taille du texte › Police plus grande.</p></div>
+    <div><h3>Sur quels appareils&nbsp;?</h3><p>iPad et iPhone, avec iPadOS ou iOS 17 ou plus récent.</p></div>
+    <div><h3>Mes données&nbsp;?</h3><p>L'app n'envoie rien d'elle-même. Si vous choisissez de nous écrire, nous recevons votre e-mail et ne nous en servons que pour vous répondre. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p></div>
   </div>
 </section>
 
 <section id="presse">
   <h2>Presse et médiathèques</h2>
   <p class="chapeau">Mots en vue est un jeu de mots illustré, gratuit, pour iPad et iPhone&nbsp;: une scène, une lettre, et l'on cherche tous les mots qui commencent par cette lettre dans l'illustration. Sans chrono, sans pénalité, sans publicité&nbsp;; on joue à son rythme, seul ou à plusieurs, et l'on découvre à la fin les mots qu'on n'avait pas vus. Créé par Thibaud Piquet, développeur indépendant.</p>
-  <p>Vous préparez un article ou un atelier&nbsp;? Écrivez-nous&nbsp;: <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#119;&#111;&#114;&#100;&#115;&#97;&#104;&#111;&#121;&#64;&#105;&#99;&#108;&#111;&#117;&#100;&#46;&#99;&#111;&#109;">&#119;&#111;&#114;&#100;&#115;&#97;&#104;&#111;&#121;&#64;&#105;&#99;&#108;&#111;&#117;&#100;&#46;&#99;&#111;&#109;</a>.</p>
+  <p>Vous préparez un article ou un atelier&nbsp;? Écrivez-moi&nbsp;: <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#119;&#111;&#114;&#100;&#115;&#97;&#104;&#111;&#121;&#64;&#105;&#99;&#108;&#111;&#117;&#100;&#46;&#99;&#111;&#109;">&#119;&#111;&#114;&#100;&#115;&#97;&#104;&#111;&#121;&#64;&#105;&#99;&#108;&#111;&#117;&#100;&#46;&#99;&#111;&#109;</a>.</p>
   <ul class="telechargements">
     <li><a href="img/icone.png" download>Icône (PNG)</a></li>
     <li><a href="img/ipad-1-manche.jpg" download>Capture iPad · manche</a></li>
@@ -215,6 +217,7 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
   <p>Words Ahoy! shows an illustrated scene and a letter: type every word starting with that letter that you can see in the picture. French only for now. Questions or feedback: <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#119;&#111;&#114;&#100;&#115;&#97;&#104;&#111;&#121;&#64;&#105;&#99;&#108;&#111;&#117;&#100;&#46;&#99;&#111;&#109;">&#119;&#111;&#114;&#100;&#115;&#97;&#104;&#111;&#121;&#64;&#105;&#99;&#108;&#111;&#117;&#100;&#46;&#99;&#111;&#109;</a>.</p>
 </section>
 
+</main>
 <footer>
   <nav aria-label="Liens"><a href="#aide">Aide</a><a href="confidentialite.html">Confidentialité</a><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#119;&#111;&#114;&#100;&#115;&#97;&#104;&#111;&#121;&#64;&#105;&#99;&#108;&#111;&#117;&#100;&#46;&#99;&#111;&#109;">Contact</a><a href="#presse">Presse</a></nav>
   <p class="famille">Du même auteur : <a href="https://ninetohero.com/fr/index.html">Nine to Hero</a>, un jeu d'arcade à un doigt, et <a href="https://magicthp.github.io/objetsenvue/">Objets en vue</a>, des objets cachés sans chrono.</p>
